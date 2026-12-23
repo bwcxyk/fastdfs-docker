@@ -63,7 +63,9 @@ docker run -d -e FASTDFS_MODE=storage -e TRACKER_SERVER=192.168.1.2:22122 \
   -p 80:80 -p 23000:23000 --name storage yaokun/fastdfs:V6.12.2
 ```
 
-开启后访问 URL 必须携带 token，即 `?ts=<时间戳>&token=<md5>`，由 FastDFS 客户端（如 `fastdfs-client-java`）用同一密钥生成，否则返回 404。
+开启后访问 URL 必须携带 token，即 `?ts=<时间戳>&token=<md5>`，由 FastDFS 客户端（如 `fastdfs-client-java`）用同一密钥生成。校验失败时返回 `conf/403.png` 的图片内容（HTTP 状态码仍为 404）。
+
+> 校验失败提示图：`conf/403.png` 由 Dockerfile 复制到镜像 `/opt/fastdfs-conf/`，容器启动时由 `entrypoint.sh` 复制到 `/etc/fdfs/403.png`，与 `http.conf` 中的 `http.anti_steal.token_check_fail` 路径对应。替换图片直接覆盖 `conf/403.png` 后重新构建镜像即可。
 
 
 ### 状态检查

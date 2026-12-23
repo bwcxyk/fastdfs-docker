@@ -6,14 +6,15 @@ ANTI_STEAL_CHECK_TOKEN="${ANTI_STEAL_CHECK_TOKEN:-false}"
 ANTI_STEAL_SECRET_KEY="${ANTI_STEAL_SECRET_KEY:-FastDFS1234567890}"
 
 # 复制配置文件
-cp /home/http.conf /etc/fdfs/http.conf
-cp /home/mime.types /etc/fdfs/mime.types
-cp /home/nginx.conf /usr/local/nginx/conf/nginx.conf
-cp /home/tracker.conf /etc/fdfs/tracker.conf
+cp /opt/fastdfs-conf/http.conf /etc/fdfs/http.conf
+cp /opt/fastdfs-conf/403.png /etc/fdfs/403.png
+cp /opt/fastdfs-conf/mime.types /etc/fdfs/mime.types
+cp /opt/fastdfs-conf/nginx.conf /usr/local/nginx/conf/nginx.conf
+cp /opt/fastdfs-conf/tracker.conf /etc/fdfs/tracker.conf
 # 需要替换 tracker address
-cp /home/storage.conf /etc/fdfs/storage.conf
-cp /home/client.conf /etc/fdfs/client.conf
-cp /home/mod_fastdfs.conf /etc/fdfs/mod_fastdfs.conf
+cp /opt/fastdfs-conf/storage.conf /etc/fdfs/storage.conf
+cp /opt/fastdfs-conf/client.conf /etc/fdfs/client.conf
+cp /opt/fastdfs-conf/mod_fastdfs.conf /etc/fdfs/mod_fastdfs.conf
 # 替换 tracker address
 sed -i -e "s|###TRACKER###|${TRACKER_ADDR}|g" /etc/fdfs/client.conf
 sed -i -e "s|###TRACKER###|${TRACKER_ADDR}|g" /etc/fdfs/storage.conf

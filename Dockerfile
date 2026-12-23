@@ -6,7 +6,7 @@ ARG NGINX_VERSION=1.30.5
 ENV TZ "Asia/Shanghai"
 
 # conf
-COPY conf/* /home/
+COPY conf/* /opt/fastdfs-conf/
 COPY --chmod=755 entrypoint.sh /
 
 # run
