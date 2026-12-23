@@ -3,7 +3,7 @@ FROM debian:trixie-slim
 
 ARG NGINX_VERSION=1.30.5
 
-ENV TZ "Asia/Shanghai"
+ENV TZ=Asia/Shanghai
 
 # conf
 COPY conf/* /opt/fastdfs-conf/
